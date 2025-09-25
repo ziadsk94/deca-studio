@@ -1,0 +1,455 @@
+/* Font face for Suisse Intl Mono */
+@font-face {
+  font-family: 'Suisse Intl Mono';
+  src: url('./assets/fonts/fonnts.com-Suisse_Intl_Mono.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Universal cursor hiding */
+*, *::before, *::after {
+  cursor: none !important;
+}
+
+/* CSS Variables for consistent spacing */
+:root {
+  --grid-columns-desktop: 12;
+  --grid-columns-tablet: 8;
+  --grid-columns-mobile: 4;
+  
+  --grid-gutter-desktop: 24px;
+  --grid-gutter-tablet: 20px;
+  --grid-gutter-mobile: 16px;
+  
+  --grid-margin-desktop: 120px;
+  --grid-margin-tablet: 80px;
+  --grid-margin-mobile: 24px;
+  
+  --baseline-grid: 8px;
+  
+  --spacing-xs: 24px;
+  --spacing-sm: 48px;
+  --spacing-md: 72px;
+  --spacing-lg: 120px;
+}
+
+/* Baseline grid background for typography alignment */
+body {
+  background-image: 
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 100% var(--baseline-grid);
+  background-position: 0 0;
+}
+
+.App {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  background-color: #F5F5F3;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #333333;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: all 0.2s ease-out;
+  mix-blend-mode: difference;
+  will-change: transform, width, height;
+  display: block;
+}
+
+/* Cursor hover state */
+.custom-cursor.cursor-hover {
+  width: 24px;
+  height: 24px;
+}
+
+/* Hide cursor on mobile devices */
+@media (max-width: 768px) {
+  .custom-cursor {
+    display: none;
+  }
+  
+  html, body {
+    cursor: auto; /* Restore default cursor on mobile */
+  }
+}
+
+/* Main grid container */
+.grid-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--grid-margin-desktop);
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns-desktop), 1fr);
+  gap: var(--grid-gutter-desktop);
+  min-height: 100vh;
+  align-content: start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Grid item classes for different spans */
+.grid-item-1 { grid-column: span 1; }
+.grid-item-2 { grid-column: span 2; }
+.grid-item-3 { grid-column: span 3; }
+.grid-item-4 { grid-column: span 4; }
+.grid-item-5 { grid-column: span 5; }
+.grid-item-6 { grid-column: span 6; }
+.grid-item-7 { grid-column: span 7; }
+.grid-item-8 { grid-column: span 8; }
+.grid-item-9 { grid-column: span 9; }
+.grid-item-10 { grid-column: span 10; }
+.grid-item-11 { grid-column: span 11; }
+.grid-item-12 { grid-column: span 12; }
+
+/* Vertical spacing classes */
+.spacing-xs { margin-bottom: var(--spacing-xs); }
+.spacing-sm { margin-bottom: var(--spacing-sm); }
+.spacing-md { margin-bottom: var(--spacing-md); }
+.spacing-lg { margin-bottom: var(--spacing-lg); }
+
+/* Tablet breakpoint */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .grid-container {
+    padding: 0 var(--grid-margin-tablet) !important;
+    grid-template-columns: repeat(var(--grid-columns-tablet), 1fr) !important;
+    gap: var(--grid-gutter-tablet) !important;
+  }
+  
+  /* Tablet header adjustments */
+  header {
+    grid-column: 1 / 3 !important; /* Logo takes 2 columns */
+  }
+  
+  nav {
+    grid-column: 3 / 9 !important; /* Navigation spans 6 columns */
+    gap: 60px !important; /* Reduced gap for tablet */
+  }
+  
+  /* Tablet tagline - centered */
+  .tagline-column {
+    grid-column: 3 / 5 !important; /* Minimal width, centered on tablet */
+    margin-top: 60px !important;
+  }
+  
+  /* Tablet images - side by side */
+  .project-image-column {
+    grid-column: 1 / 5 !important; /* First half */
+    grid-row: 3 !important;
+  }
+  
+  .bathroom-image-column {
+    grid-column: 5 / 9 !important; /* Second half */
+    grid-row: 3 !important;
+  }
+  
+  .bathroom-image {
+    width: 100% !important; /* Remove extended width on tablet */
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 768px) {
+  .grid-container {
+    padding: 0 var(--grid-margin-mobile) !important;
+    grid-template-columns: repeat(var(--grid-columns-mobile), 1fr) !important;
+    gap: var(--grid-gutter-mobile) !important;
+  }
+  
+  /* Hide navigation on mobile */
+  nav {
+    display: none !important;
+  }
+  
+  /* Show hamburger menu on mobile */
+  .hamburger-menu {
+    display: flex !important;
+  }
+  
+  /* Mobile header adjustments */
+  header {
+    grid-column: 1 / 3 !important; /* Logo takes 2 columns on mobile */
+  }
+  
+  .hamburger-menu {
+    grid-column: 4 / 5 !important; /* Rightmost position */
+    align-self: center !important; /* Center vertically on mobile */
+    position: relative !important;
+    right: -40px !important; /* Move further right beyond grid */
+  }
+  
+  /* Mobile tagline - full width */
+  .tagline-column {
+    grid-column: 1 / 5 !important; /* Full width on mobile */
+    margin-top: 32px !important;
+  }
+  
+  .tagline {
+    font-size: 14px !important; /* Smaller font for mobile */
+    line-height: 1.3 !important;
+  }
+  
+  /* Mobile images - stacked */
+  .project-image-column {
+    grid-column: 1 / 5 !important; /* Full width */
+    grid-row: 3 !important;
+    margin-top: 16px !important;
+  }
+  
+  .bathroom-image-column {
+    grid-column: 1 / 5 !important; /* Full width */
+    grid-row: 4 !important; /* New row */
+    margin-top: 8px !important;
+  }
+  
+  /* Mobile image styling */
+  .project-image,
+  .bathroom-image {
+    max-height: calc(50vh - 60px) !important; /* Smaller height for mobile */
+  }
+  
+  .bathroom-image {
+    width: 100% !important; /* Remove the extended width on mobile */
+  }
+  
+  /* Mobile button adjustments */
+  .image-button {
+    width: 100px !important; /* Smaller buttons on mobile */
+    height: 20px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Utility classes for common layouts */
+.full-width { grid-column: 1 / -1; }
+.half-width { grid-column: span 6; }
+.third-width { grid-column: span 4; }
+.quarter-width { grid-column: span 3; }
+
+/* Navigation positioning - starts from 7th column */
+.nav-start-7 {
+  grid-column: 7 / -1; /* Starts at column 7, ends at last column */
+}
+
+/* Tagline positioning - 4th to 6th column */
+.tagline-column {
+  grid-column: 4 / 7; /* Spans from 4th column to end of 6th column */
+  grid-row: 2; /* Explicitly set row */
+  margin-top: 40px;
+}
+
+/* Image row spacing */
+.project-image-column,
+.bathroom-image-column {
+  margin-top: 16px;
+  display: flex;
+  align-items: flex-end; /* Align bottom edges */
+  position: relative; /* For absolute positioning of button */
+}
+
+/* Project image positioning - 1st to 6th column */
+.project-image-column {
+  grid-column: 1 / 7; /* Spans from 1st column to end of 6th column */
+  grid-row: 3; /* Force both images to same row */
+}
+
+/* Bathroom image positioning - 7th column extending beyond grid */
+.bathroom-image-column {
+  grid-column: 7 / -1; /* Spans from 7th column to end of last column (12th) */
+  grid-row: 3; /* Force both images to same row */
+  position: relative;
+}
+
+.bathroom-image-column::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -100px; /* Extend 100px beyond the grid */
+  width: 100px;
+  height: 100%;
+  background: inherit;
+}
+
+/* Logo styling */
+.logo {
+  height: auto;
+  max-width: 100%;
+  display: block;
+}
+
+/* Header styling */
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* Navigation styling */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 88px;
+}
+
+.nav-link {
+  font-family: 'Suisse Intl Mono', monospace;
+  color: #333333;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #666666;
+}
+
+/* Hamburger menu styling */
+.hamburger-menu {
+  display: none; /* Hidden by default */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  grid-column: 12 / 13; /* Position in last column */
+  grid-row: 1; /* Same row as navigation */
+  z-index: 10;
+  align-self: center; /* Center vertically within grid cell */
+}
+
+.hamburger-line {
+  width: 24px;
+  height: 2px;
+  background-color: #333333;
+  margin: 3px 0;
+  transition: all 0.3s ease;
+}
+
+/* Mobile navigation menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #F5F5F3;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 20px;
+}
+
+/* Close button for mobile menu */
+.close-menu {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  width: 30px;
+  height: 30px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+}
+
+.close-line {
+  width: 24px;
+  height: 2px;
+  background-color: #333333;
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+.close-line:first-child {
+  transform: rotate(45deg);
+}
+
+.close-line:last-child {
+  transform: rotate(-45deg);
+}
+
+.mobile-nav-link {
+  font-family: 'Suisse Intl Mono', monospace;
+  color: #333333;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+.mobile-nav-link:hover {
+  color: #666666;
+}
+
+/* Tagline styling */
+.tagline {
+  font-family: 'Suisse Intl', sans-serif;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Project image styling */
+.project-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  max-height: calc(100vh - 120px); /* Reduced space to fit in viewport */
+}
+
+/* Image button styling */
+.image-button {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  height: 24px;
+  background-color: #F5F5F3;
+  border: none;
+  font-family: 'Suisse Intl Mono', monospace;
+  font-size: 12px;
+  color: #333333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Bathroom image styling */
+.bathroom-image {
+  width: calc(100% + 100px); /* Extend 100px beyond the grid */
+  height: auto;
+  display: block;
+  object-fit: cover;
+  max-height: calc(100vh - 120px); /* Reduced space to fit in viewport */
+}
